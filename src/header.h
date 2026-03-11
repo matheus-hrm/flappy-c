@@ -3,10 +3,10 @@
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_font.h>
 #include <allegro5/allegro_image.h>
-#include <allegro5/keyboard.h>
+#include <allegro5/allegro_keyboard.h>
 #include <allegro5/allegro_audio.h>
 #include <allegro5/allegro_acodec.h>
-#include <allegro5/transformations.h>
+#include <allegro5/allegro_transform.h>
 
 #define HEIGHT 600
 #define WIDTH 1000

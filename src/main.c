@@ -6,7 +6,7 @@
     MATRÍCULA: 202103760
     PROJETO FINAL DA DISCIPLINA : FLAPPY BIRD */
 
-#include "./header.h"
+#include "header.h"
 
 int main (){  
     
@@ -22,16 +22,16 @@ int main (){
     check(timer, "timer");                                        // verifica se o timer foi criado
     check(event_queue, "fila de eventos");                       // verifica se a fila de eventos foi criada
     
-    ALLEGRO_BITMAP* background = al_load_bitmap("./image/background.png"); // carrega o plano de fundo
-    ALLEGRO_BITMAP* passaro = al_load_bitmap("./image/bird1.png");              // carrega o passaro
-    ALLEGRO_BITMAP* cano = al_load_bitmap("./image/pipe-green.png");      // carrega o cano
-    ALLEGRO_BITMAP* base = al_load_bitmap("./image/base.png");            // carrega a base
-    ALLEGRO_SAMPLE* asas = al_load_sample("./audio/wing.wav");            // carrega o som das asas
-    ALLEGRO_SAMPLE* ponto = al_load_sample("./audio/point.wav");               // carrega o som do ponto
-    ALLEGRO_BITMAP* gameover = al_load_bitmap("./image/gameover.png");         // carrega a imagem de gameover
-    ALLEGRO_SAMPLE* hit = al_load_sample("./audio/die.wav");                   // carrega o som do hit
-    ALLEGRO_BITMAP* box = al_load_bitmap("./image/box.png");             // carrega a caixa
-    ALLEGRO_BITMAP* placar = al_load_bitmap("./image/placar.png");             // carrega a caixa
+    ALLEGRO_BITMAP* background = al_load_bitmap("./assets/image/background.png"); // carrega o plano de fundo
+    ALLEGRO_BITMAP* passaro = al_load_bitmap("./assets/image/bird1.png");              // carrega o passaro
+    ALLEGRO_BITMAP* cano = al_load_bitmap("./assets/image/pipe-green.png");      // carrega o cano
+    ALLEGRO_BITMAP* base = al_load_bitmap("./assets/image/base.png");            // carrega a base
+    ALLEGRO_SAMPLE* asas = al_load_sample("./assets/audio/wing.wav");            // carrega o som das asas
+    ALLEGRO_SAMPLE* ponto = al_load_sample("./assets/audio/point.wav");               // carrega o som do ponto
+    ALLEGRO_BITMAP* gameover = al_load_bitmap("./assets/image/gameover.png");         // carrega a imagem de gameover
+    ALLEGRO_SAMPLE* hit = al_load_sample("./assets/audio/die.wav");                   // carrega o som do hit
+    ALLEGRO_BITMAP* box = al_load_bitmap("./assets/image/box.png");             // carrega a caixa
+    ALLEGRO_BITMAP* placar = al_load_bitmap("./assets/image/placar.png");             // carrega a caixa
     
     check(background, "plano de fundo"); 
     check(passaro, "passaro");
@@ -195,6 +195,7 @@ int main (){
   destroy:
     
     free(pipe); // libera a memoria
+    free(caixa); // libera a memoria
     al_destroy_timer(timer);
     al_destroy_font(font);
     al_destroy_display(display);
