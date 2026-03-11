@@ -1,0 +1,16 @@
+# Compiled binaries and object files
+*.o
+*.out
+flappy_bird
+
+# Zone Identifier files (Windows metadata)
+*Zone.Identifier
+
+# Build artifacts
+a.out
+
+# Editor and OS files
+.DS_Store
+*.swp
+*.swo
+*~
