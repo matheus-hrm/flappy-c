@@ -14,3 +14,6 @@ a.out
 *.swp
 *.swo
 *~
+
+# library 
+allegro
