@@ -8,7 +8,7 @@
 
 #include "header.h"
 
-int main (){  
+int main (){ 
     
     inicia();
     
@@ -78,14 +78,14 @@ int main (){
 
     bird.velY = 0.0f;                                             // velocidade do passaro
     float inclinacao = 0.0f;                                    // inclinacao do passaro
-    int highscore;                                       // highscore
-    FILE *highscoretxt = fopen("highscore.txt", "r");          // abre o arquivo do highscore
-    if(highscoretxt == NULL){                                   // verifica se o arquivo foi aberto
-      printf("Erro ao abrir o arquivo");
-      exit(1);
+    int highscore = 0;                                        // highscore
+    FILE *highscoretxt = fopen("highscore.txt", "r");       // abre o arquivo do highscore
+    if(highscoretxt != NULL){                                  // verifica se o arquivo foi aberto
+      if(fscanf(highscoretxt, "%d", &highscore) != 1){       // le o arquivo do highscore
+        highscore = 0;
+      }
+      fclose(highscoretxt);                                    // fecha o arquivo do highscore
     }
-    fscanf(highscoretxt, "%d", &highscore);                     // le o arquivo do highscore
-    fclose(highscoretxt);                                      // fecha o arquivo do highscore 
   while(true){                                                 // loop do jogo
     ALLEGRO_EVENT event;                                       // cria o evento
     al_wait_for_event(event_queue, &event);                    // espera o evento acontecer
@@ -103,6 +103,7 @@ int main (){
           al_play_sample(asas,0.5,0,1,ALLEGRO_PLAYMODE_ONCE, 0); // toca o som das asas
         }
       case ALLEGRO_EVENT_TIMER:                               // se o evento for o timer
+        redraw = true;
         currentFrame += 0.3f;                                 // muda o frame
         bird.velY += GRAVIDADE;                               // muda a velocidade
         bird.posY += bird.velY;                               // muda a posacao
@@ -120,7 +121,7 @@ int main (){
         }
         if (highscore < score) {                              // se o score for maior que o highscore
           highscore = score;                               // muda o highscore
-          fopen("highscore.txt", "w");                      // abre o arquivo do highscore
+          highscoretxt = fopen("highscore.txt", "w");     // abre o arquivo do highscore
           if(highscoretxt == NULL){                         // verifica se o arquivo foi aberto
             printf("Erro ao abrir o arquivo");
             exit(1);
@@ -190,7 +191,6 @@ int main (){
       drawboxes(box,caixa);
       al_flip_display();
     }
-    al_flip_display();
   }
   destroy:
     
